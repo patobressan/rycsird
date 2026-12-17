@@ -1078,9 +1078,9 @@ pub fn check_software_update() {
 
 pub(crate) fn release_id_from_update_url(update_url: &str) -> ResultType<String> {
     let url = url::Url::parse(update_url)?;
-    if url.scheme() != "https" || url.host_str() != Some("github.com") {
+    if url.scheme() != "https" || url.host_str() != Some("connect.rycsoluciones.com.ar") {
         bail!(
-            "Update URL is not a GitHub HTTPS release URL: {}",
+            "Update URL is not an HTTPS release URL from connect.rycsoluciones.com.ar: {}",
             update_url
         );
     }
@@ -1106,10 +1106,10 @@ pub(crate) fn release_id_from_update_url(update_url: &str) -> ResultType<String>
     };
     let segments = segments.collect::<Vec<_>>();
     let release_id = match segments.as_slice() {
-        ["rustdesk", "rustdesk", "releases", "tag", release_id] => *release_id,
-        ["rustdesk", "rustdesk", "releases", "tag", release_id, ""] => *release_id,
+        ["api", "rustdesk", "release", release_id] => *release_id,
+        ["api", "rustdesk", "release", release_id, ""] => *release_id,
         _ => bail!(
-            "Update URL is not a RustDesk release tag URL: {}",
+            "Update URL is not a RyC release URL: {}",
             update_url
         ),
     };
@@ -3130,7 +3130,7 @@ mod tests {
 
     #[test]
     fn parses_stable_rustdesk_release_url() {
-        let update_url = "https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6";
+        let update_url = "https://connect.rycsoluciones.com.ar/api/rustdesk/release/v1.4.6";
 
         assert_eq!(release_id_from_update_url(update_url).unwrap(), "v1.4.6");
         assert_eq!(display_version_from_release_id("v1.4.6").unwrap(), "1.4.6");
@@ -3143,19 +3143,19 @@ mod tests {
     #[test]
     fn rejects_untrusted_release_urls_and_unstable_versions() {
         for update_url in [
-            "http://github.com/rustdesk/rustdesk/releases/tag/v1.4.6",
-            "https://github.com:8443/rustdesk/rustdesk/releases/tag/v1.4.6",
-            "https://github.com:443/rustdesk/rustdesk/releases/tag/v1.4.6",
-            "https://user@github.com/rustdesk/rustdesk/releases/tag/v1.4.6",
-            "https://example.com/rustdesk/rustdesk/releases/tag/v1.4.6",
-            "https://github.com/other/rustdesk/releases/tag/v1.4.6",
-            "https://github.com/rustdesk/other/releases/tag/v1.4.6",
-            "https://github.com/rustdesk/rustdesk/releases/download/v1.4.6/rustdesk.exe",
-            "https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6?x=1",
-            "https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6#asset",
-            "https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6/extra",
-            "https://github.com/rustdesk/rustdesk/releases/tag/v1%2F4%2F6",
-            "https://github.com/rustdesk/rustdesk/releases/tag/%2e%2e",
+            "http://connect.rycsoluciones.com.ar/api/rustdesk/release/v1.4.6",
+            "https://connect.rycsoluciones.com.ar:8443/api/rustdesk/release/v1.4.6",
+            "https://connect.rycsoluciones.com.ar:443/api/rustdesk/release/v1.4.6",
+            "https://user@connect.rycsoluciones.com.ar/api/rustdesk/release/v1.4.6",
+            "https://example.com/api/rustdesk/release/v1.4.6",
+            "https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6",
+            "https://connect.rycsoluciones.com.ar/api/other/release/v1.4.6",
+            "https://connect.rycsoluciones.com.ar/api/rustdesk/release/v1.4.6/rustdesk.exe",
+            "https://connect.rycsoluciones.com.ar/api/rustdesk/release/v1.4.6?x=1",
+            "https://connect.rycsoluciones.com.ar/api/rustdesk/release/v1.4.6#asset",
+            "https://connect.rycsoluciones.com.ar/api/rustdesk/release/v1.4.6/extra",
+            "https://connect.rycsoluciones.com.ar/api/rustdesk/release/v1%2F4%2F6",
+            "https://connect.rycsoluciones.com.ar/api/rustdesk/release/%2e%2e",
         ] {
             assert!(release_id_from_update_url(update_url).is_err());
         }
