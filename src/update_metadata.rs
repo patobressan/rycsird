@@ -28,11 +28,11 @@ const SIGNATURE_SCHEMA_VERSION: u32 = 1;
 const SIGNATURE_ALGORITHM: &str = "ed25519";
 
 const TRUSTED_UPDATE_KEYS: &[TrustedUpdateKey] = &[TrustedUpdateKey {
-    key_id: "2026-ed25519-main",
+    key_id: "ryc-2026-ed25519",
     algorithm: SIGNATURE_ALGORITHM,
     public_key: [
-        52, 214, 32, 65, 191, 134, 137, 75, 157, 74, 67, 221, 150, 161, 118, 215, 218, 35, 236,
-        156, 127, 120, 133, 156, 197, 141, 37, 22, 47, 106, 181, 177,
+        188, 81, 143, 247, 249, 80, 87, 153, 169, 165, 120, 178, 67, 237, 134, 42, 11, 179, 177,
+        157, 24, 179, 216, 29, 82, 252, 193, 99, 243, 7, 40, 82,
     ],
 }];
 
